@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.0.46
+
+- build(deps): bump github.com/KimMachineGun/automemlimit
+- build(deps): bump github.com/steadybit/extension-kit
+- build(deps): bump the steadybit group with 2 updates
+- chore(deps): bump newman's node-forge override to 1.4.3
+- chore: remove invalid artifacthub.io/images annotation
+- ci: CLA check with a GitHub App token (#166)
+- ci: restart test environments without the deployer token (#172)
+- ci: stop passing unused secrets to the shared workflow (#171)
+
 ## v2.0.45
 
 - build(deps): update discovery_kit_sdk to v1.5.0
