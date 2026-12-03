@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 
@@ -244,9 +245,24 @@ func (f PostmanAction) Prepare(ctx context.Context, state *PostmanState, raw act
 	if request.Iterations > 1 {
 		state.Command = append(state.Command, "-n", fmt.Sprintf("%d", request.Iterations))
 	}
-	log.Info().Msgf("Prepared action. Command: %s", strings.Join(state.Command, " "))
+	log.Info().Msgf("Prepared action. Command: %s", maskedCommand(state.Command))
 	prepareSucceeded = true
 	return nil, nil
+}
+
+// maskedCommand joins the command for logging, with the values of "--env-var key=value" / "--global-var key=value"
+// replaced by ***, as they may carry secrets. Only for logging, the executed command is unchanged.
+func maskedCommand(command []string) string {
+	masked := slices.Clone(command)
+	for i := 1; i < len(masked); i++ {
+		if masked[i-1] != "--env-var" && masked[i-1] != "--global-var" {
+			continue
+		}
+		if key, _, found := strings.Cut(masked[i], "="); found {
+			masked[i] = key + "=***"
+		}
+	}
+	return strings.Join(masked, " ")
 }
 
 func (f PostmanAction) Start(_ context.Context, state *PostmanState) (*action_kit_api.StartResult, error) {
