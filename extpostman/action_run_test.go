@@ -141,3 +141,12 @@ func TestPrepareCollectionRunWithEmptyEnvironment(t *testing.T) {
 	assert.NotContains(t, state.Command, "--environment")
 	assert.Contains(t, state.Command, "--verbose")
 }
+
+func TestMaskedCommand(t *testing.T) {
+	command := []string{"newman", "run", "collection.json", "--env-var", "apiKey=secret", "--global-var", "token=a=b", "--env-var", "novalue", "--timeout", "1000"}
+
+	got := maskedCommand(command)
+
+	assert.Equal(t, "newman run collection.json --env-var apiKey=*** --global-var token=*** --env-var novalue --timeout 1000", got)
+	assert.Equal(t, "apiKey=secret", command[4], "the command itself is unchanged")
+}
