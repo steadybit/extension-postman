@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: --env-var values are masked in the logged newman command
+
 ## v2.0.46
 
 - build(deps): bump github.com/KimMachineGun/automemlimit
