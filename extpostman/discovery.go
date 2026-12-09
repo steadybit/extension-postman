@@ -58,10 +58,10 @@ func (d *collectionDiscovery) DescribeTarget() discovery_kit_api.TargetDescripti
 		Icon:    new(icon),
 
 		// Labels used in the UI
-		Label: discovery_kit_api.PluralLabel{One: "Postman Collection", Other: "Postman Collections"},
+		Label: discovery_kit_api.PluralLabel{One: "Postman collection", Other: "Postman collections"},
 
 		// Category for the targets to appear in
-		Category: new("postman"),
+		Category: new("Postman"),
 
 		// Specify attributes shown in table columns and to be used for sorting
 		Table: discovery_kit_api.Table{
@@ -84,15 +84,15 @@ func (d *collectionDiscovery) DescribeAttributes() []discovery_kit_api.Attribute
 		{
 			Attribute: "postman.collection.name",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Collection Name",
-				Other: "Collection Names",
+				One:   "Collection name",
+				Other: "Collection names",
 			},
 		},
 		{
 			Attribute: "postman.collection.id",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Collection Id",
-				Other: "Collection Ids",
+				One:   "Collection ID",
+				Other: "Collection IDs",
 			},
 		},
 	}

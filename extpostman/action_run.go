@@ -63,7 +63,7 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          targetID + ".run",
 		Label:       "Postman",
-		Description: "Integrate a Postman Collection via Postman Cloud API.",
+		Description: "Integrate a Postman collection via Postman Cloud API.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Kind:        action_kit_api.Check,
 		Icon:        new(icon),
@@ -76,11 +76,11 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 			// A template can be used to pre-fill a selection
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "collection name",
+					Label: "Collection name",
 					Query: "postman.collection.name=\"\"",
 				},
 				{
-					Label: "collection id",
+					Label: "Collection ID",
 					Query: "postman.collection.id=\"\"",
 				},
 			}),
@@ -99,15 +99,15 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "iterations",
 				Label:        "Iterations",
-				Description:  new("Number of iterations to run the collection"),
+				Description:  new("Number of iterations to run the collection."),
 				Required:     new(false),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("1"),
 			},
 			{
 				Name:        "environmentIdOrName",
-				Label:       "Environment ID or Name",
-				Description: new("UID or unique Name of the Postman Environment"),
+				Label:       "Environment ID or name",
+				Description: new("UID or unique name of the Postman environment."),
 				Required:    new(false),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Group:       new(groupEnvironment),
@@ -115,7 +115,7 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "environment",
 				Label:       "Environment variables",
-				Description: new("Environment variables which will be passed to your Postman Collection"),
+				Description: new("Environment variables which will be passed to your Postman collection."),
 				Required:    new(false),
 				Type:        action_kit_api.ActionParameterTypeKeyValue,
 				Advanced:    new(true),
@@ -132,8 +132,8 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "timeoutRequest",
-				Label:       "Request Timeout",
-				Description: new("The Request Timeout for each request."),
+				Label:       "Request timeout",
+				Description: new("The request timeout for each request."),
 				Required:    new(false),
 				Type:        action_kit_api.ActionParameterTypeDuration,
 				Advanced:    new(true),

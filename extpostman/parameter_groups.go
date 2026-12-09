@@ -6,8 +6,8 @@ package extpostman
 import "github.com/steadybit/action-kit/go/action_kit_api/v2"
 
 const (
-	groupEnvironment = "Postman Environment"
-	groupRunSettings = "Run Settings"
+	groupEnvironment = "Postman environment"
+	groupRunSettings = "Run settings"
 )
 
 var (
