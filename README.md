@@ -77,7 +77,7 @@ helm upgrade steadybit-extension-postman \
     steadybit-extension-postman/steadybit-extension-postman
 ```
 
-### Linux Package
+### Linux package
 
 This extension is currently not available as a Linux package.
 
@@ -96,7 +96,7 @@ This can be set via helm using the extraEnv variable
 --set "extraEnv[0].value=https:\\user:pwd@CompanyProxy.com:8888"
 ```
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension
