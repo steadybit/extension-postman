@@ -168,15 +168,15 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 func (f PostmanAction) Prepare(ctx context.Context, state *PostmanState, raw action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var request PostmanConfig
 	if err := extconversion.Convert(raw.Config, &request); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	collectionIds := raw.Target.Attributes["postman.collection.id"]
 	if len(collectionIds) == 0 {
-		return nil, extension_kit.ToError("No collection id provided", nil)
+		return nil, extension_kit.ToError("No collection ID provided", nil)
 	}
 	if len(collectionIds) > 1 {
-		return nil, extension_kit.ToError("More than one collection id provided", nil)
+		return nil, extension_kit.ToError("More than one collection ID provided", nil)
 	}
 	var collectionId = collectionIds[0]
 
@@ -188,7 +188,7 @@ func (f PostmanAction) Prepare(ctx context.Context, state *PostmanState, raw act
 
 	workDir, err := os.MkdirTemp("", "steadybit-postman-*")
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to create working directory.", err)
+		return nil, extension_kit.ToError("Failed to create working directory", err)
 	}
 	state.WorkDir = workDir
 	prepareSucceeded := false
@@ -200,7 +200,7 @@ func (f PostmanAction) Prepare(ctx context.Context, state *PostmanState, raw act
 
 	collectionFile := filepath.Join(workDir, "collection.json")
 	if err := DownloadCollection(apiCtx, collectionId, collectionFile); err != nil {
-		return nil, extension_kit.ToError("Failed to download collection.", err)
+		return nil, extension_kit.ToError("Failed to download collection", err)
 	}
 
 	state.Command = []string{"newman", "run", collectionFile}
@@ -208,11 +208,11 @@ func (f PostmanAction) Prepare(ctx context.Context, state *PostmanState, raw act
 	if request.EnvironmentIdOrName != "" {
 		environmentId, err := GetPostEnvironmentId(apiCtx, request.EnvironmentIdOrName)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to get environment id.", err)
+			return nil, extension_kit.ToError("Failed to get environment ID", err)
 		}
 		environmentFile := filepath.Join(workDir, "environment.json")
 		if err := DownloadEnvironment(apiCtx, environmentId, environmentFile); err != nil {
-			return nil, extension_kit.ToError("Failed to download environment.", err)
+			return nil, extension_kit.ToError("Failed to download environment", err)
 		}
 		state.Command = append(state.Command, "--environment", environmentFile)
 	}
@@ -272,7 +272,7 @@ func (f PostmanAction) Start(_ context.Context, state *PostmanState) (*action_ki
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {
-		return nil, new(extension_kit.ToError("Failed to start command.", err))
+		return nil, new(extension_kit.ToError("Failed to start command", err))
 	}
 
 	state.Pid = cmd.Process.Pid
@@ -310,7 +310,7 @@ func (f PostmanAction) Status(_ context.Context, state *PostmanState) (*action_k
 			log.Info().Msgf("Postman is not running anymore.")
 			result.Error = &action_kit_api.ActionKitError{
 				Status: extutil.Ptr(action_kit_api.Errored),
-				Title:  "Postman process is not running anymore.",
+				Title:  "Postman process is not running anymore",
 			}
 			result.Completed = true
 		} else {
@@ -333,7 +333,7 @@ func (f PostmanAction) Status(_ context.Context, state *PostmanState) (*action_k
 			var report NewmanJsonReport
 			jsonErr := json.Unmarshal(byteValue, &report)
 			if jsonErr != nil {
-				return nil, new(extension_kit.ToError("Failed to parse report json", err))
+				return nil, new(extension_kit.ToError("Failed to parse report JSON", err))
 			}
 			if report.Run.Stats.Assertions != nil && report.Run.Stats.Assertions.Failed > 0 {
 				result.Error = &action_kit_api.ActionKitError{
