@@ -150,7 +150,7 @@ func TestGetPostEnvironmentIdDistinguishesApiFailureFromMissingEnvironment(t *te
 		_, err := GetPostEnvironmentId(context.Background(), "dev")
 
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "failed to find environment with name 'dev'")
+		assert.Contains(t, err.Error(), "failed to find environment with name \"dev\"")
 	})
 }
 

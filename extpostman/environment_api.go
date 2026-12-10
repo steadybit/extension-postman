@@ -35,7 +35,7 @@ func GetPostEnvironmentId(ctx context.Context, environmentIdOrName string) (stri
 	// transient Postman API problem looking for a misconfigured environment name instead.
 	environments, err := GetPostmanEnvironments(ctx)
 	if err != nil {
-		return "", fmt.Errorf("failed to list environments while resolving name '%s': %w", environmentIdOrName, err)
+		return "", fmt.Errorf("failed to list environments while resolving name \"%s\": %w", environmentIdOrName, err)
 	}
 	log.Info().Msgf("Found %d environments", len(environments))
 
@@ -49,13 +49,13 @@ func GetPostEnvironmentId(ctx context.Context, environmentIdOrName string) (stri
 		}
 	}
 	if counter > 1 {
-		return "", fmt.Errorf("found multiple environments with name '%s'", environmentIdOrName)
+		return "", fmt.Errorf("found multiple environments with name \"%s\"", environmentIdOrName)
 	}
 	if uniqueEnvironmentId != "" {
 		return uniqueEnvironmentId, nil
 	}
 
-	return "", fmt.Errorf("failed to find environment with name '%s'", environmentIdOrName)
+	return "", fmt.Errorf("failed to find environment with name \"%s\"", environmentIdOrName)
 }
 
 func GetPostmanEnvironments(ctx context.Context) ([]PostmanEnvironment, error) {
