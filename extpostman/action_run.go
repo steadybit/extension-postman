@@ -63,7 +63,7 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          targetID + ".run",
 		Label:       "Postman",
-		Description: "Integrate a Postman collection via Postman Cloud API.",
+		Description: "Integrate a Postman collection via the Postman API.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Kind:        action_kit_api.Check,
 		Icon:        new(icon),

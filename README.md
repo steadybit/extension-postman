@@ -1,4 +1,4 @@
-<img src="./postman.png" width="300" align="right" alt="Kong logo">
+<img src="./postman.png" width="300" align="right" alt="Postman logo">
 
 # Steadybit extension-postman
 
