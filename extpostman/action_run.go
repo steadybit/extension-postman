@@ -63,7 +63,7 @@ func (f PostmanAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          targetID + ".run",
 		Label:       "Postman",
-		Description: "Integrate a Postman collection via Postman Cloud API.",
+		Description: "Integrate a Postman collection via the Postman API.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Kind:        action_kit_api.Check,
 		Icon:        new(icon),
@@ -322,7 +322,7 @@ func (f PostmanAction) Status(_ context.Context, state *PostmanState) (*action_k
 	} else {
 		result.Error = &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Errored),
-			Title:  fmt.Sprintf("Postman run failed, exit-code %d", exitCode),
+			Title:  fmt.Sprintf("Postman run failed with exit code %d", exitCode),
 		}
 
 		// check if summary file and try to check if it is a failure
