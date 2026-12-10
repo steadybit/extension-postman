@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: the run error title says "failed with exit code", like the run log
 - fix: the action description names the Postman API by its name
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 

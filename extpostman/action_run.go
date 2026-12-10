@@ -322,7 +322,7 @@ func (f PostmanAction) Status(_ context.Context, state *PostmanState) (*action_k
 	} else {
 		result.Error = &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Errored),
-			Title:  fmt.Sprintf("Postman run failed, exit-code %d", exitCode),
+			Title:  fmt.Sprintf("Postman run failed with exit code %d", exitCode),
 		}
 
 		// check if summary file and try to check if it is a failure
