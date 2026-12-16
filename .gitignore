@@ -2,7 +2,7 @@ extension-postman
 *.iml
 /vendor
 coverage.out
-/e2e/e2e-coverage-docker.out
+/e2e/e2e-coverage-containerd.out
 /licenses
 /snyk.sarif
 
