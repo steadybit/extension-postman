@@ -12,8 +12,10 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/extension-kit/extutil"
@@ -145,8 +147,60 @@ func TestPrepareCollectionRunWithEmptyEnvironment(t *testing.T) {
 func TestMaskedCommand(t *testing.T) {
 	command := []string{"newman", "run", "collection.json", "--env-var", "apiKey=secret", "--global-var", "token=a=b", "--env-var", "novalue", "--timeout", "1000"}
 
-	got := maskedCommand(command)
+	got := secretArgs.Join(command)
 
 	assert.Equal(t, "newman run collection.json --env-var apiKey=*** --global-var token=*** --env-var novalue --timeout 1000", got)
 	assert.Equal(t, "apiKey=secret", command[4], "the command itself is unchanged")
+}
+
+func TestSecretValues(t *testing.T) {
+	environmentFile := filepath.Join(t.TempDir(), "environment.json")
+	require.NoError(t, os.WriteFile(environmentFile, []byte(`{"name":"dev","values":[
+		{"key":"baseUrl","value":"https://shop.example.com","type":"default","enabled":true},
+		{"key":"apiToken","value":"tok-123456","type":"secret","enabled":true},
+		{"key":"retries","value":3,"type":"secret","enabled":true}
+	]}`), 0600))
+
+	command := []string{"newman", "run", "collection.json", "--environment", environmentFile, "--env-var", "password=pa55word", "--global-var", "user=bob", "--verbose"}
+
+	assert.Equal(t, []string{"pa55word", "bob", "tok-123456"}, secretValues(command))
+}
+
+func TestSecretValuesWithoutReadableEnvironment(t *testing.T) {
+	assert.Equal(t, []string{"pa55word"}, secretValues([]string{"newman", "run", "c.json", "--environment", filepath.Join(t.TempDir(), "missing.json"), "--env-var", "password=pa55word"}))
+
+	invalid := filepath.Join(t.TempDir(), "environment.json")
+	require.NoError(t, os.WriteFile(invalid, []byte(`not json`), 0600))
+	assert.Empty(t, secretValues([]string{"newman", "run", "c.json", "--environment", invalid}))
+}
+
+func TestNewmanOutputHidesSecretValues(t *testing.T) {
+	// stands in for newman printing a request with --verbose; sh ignores the arguments after the script
+	state := &PostmanState{
+		WorkDir: t.TempDir(),
+		Command: []string{"sh", "-c", `echo "GET https://shop.example.com/orders?key=pa55word"; echo "X-Custom: Bearer pa55word"; printf "user bob"`,
+			"--env-var", "password=pa55word", "--env-var", "user=bob"},
+	}
+	action := PostmanAction{}
+
+	_, err := action.Start(context.Background(), state)
+	require.NoError(t, err)
+
+	var lines []string
+	require.Eventually(t, func() bool {
+		result, err := action.Status(context.Background(), state)
+		require.NoError(t, err)
+		for _, m := range *result.Messages {
+			lines = append(lines, m.Message)
+		}
+		return result.Completed
+	}, 5*time.Second, 50*time.Millisecond)
+	stop, err := action.Stop(context.Background(), state)
+	require.NoError(t, err)
+	for _, m := range *stop.Messages {
+		lines = append(lines, m.Message)
+	}
+
+	assert.Equal(t, []string{"GET https://shop.example.com/orders?key=***\n", "X-Custom: Bearer ***\n", "user bob"}, lines,
+		"\"bob\" is shorter than 4 characters and stays readable")
 }

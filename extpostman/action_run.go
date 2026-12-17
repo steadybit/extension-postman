@@ -11,7 +11,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"slices"
-	"strings"
 	"syscall"
 
 	"github.com/rs/zerolog/log"
@@ -22,6 +21,7 @@ import (
 	"github.com/steadybit/extension-kit/extcmd"
 	"github.com/steadybit/extension-kit/extconversion"
 	"github.com/steadybit/extension-kit/extfile"
+	"github.com/steadybit/extension-kit/extmask"
 	"github.com/steadybit/extension-kit/extutil"
 )
 
@@ -245,30 +245,56 @@ func (f PostmanAction) Prepare(ctx context.Context, state *PostmanState, raw act
 	if request.Iterations > 1 {
 		state.Command = append(state.Command, "-n", fmt.Sprintf("%d", request.Iterations))
 	}
-	log.Info().Msgf("Prepared action. Command: %s", maskedCommand(state.Command))
+	log.Info().Msgf("Prepared action. Command: %s", secretArgs.Join(state.Command))
 	prepareSucceeded = true
 	return nil, nil
 }
 
-// maskedCommand joins the command for logging, with the values of "--env-var key=value" / "--global-var key=value"
-// replaced by ***, as they may carry secrets. Only for logging, the executed command is unchanged.
-func maskedCommand(command []string) string {
-	masked := slices.Clone(command)
-	for i := 1; i < len(masked); i++ {
-		if masked[i-1] != "--env-var" && masked[i-1] != "--global-var" {
-			continue
-		}
-		if key, _, found := strings.Cut(masked[i], "="); found {
-			masked[i] = key + "=***"
+// secretArgs are the arguments carrying user values that may be secrets: "--env-var key=value" / "--global-var key=value".
+var secretArgs = extmask.Args{Flags: []string{"--env-var", "--global-var"}}
+
+// secretValues returns the values newman's output must not show: those of "--env-var" / "--global-var", and those of
+// the environment's variables of type "secret". newman prints them e.g. in a URL, or with --verbose in the request
+// headers and bodies, and every output line becomes a message in the execution log.
+func secretValues(command []string) []string {
+	values := secretArgs.Values(command)
+	if i := slices.Index(command, "--environment"); i >= 0 && i+1 < len(command) {
+		values = append(values, environmentSecrets(command[i+1])...)
+	}
+	return values
+}
+
+// environmentSecrets returns the values of the variables of type "secret" in a Postman environment file.
+func environmentSecrets(environmentFile string) []string {
+	content, err := os.ReadFile(environmentFile)
+	if err != nil {
+		log.Warn().Err(err).Msgf("Failed to read the environment to hide its secret values in the output")
+		return nil
+	}
+	var environment struct {
+		Values []struct {
+			Value any    `json:"value"`
+			Type  string `json:"type"`
+		} `json:"values"`
+	}
+	if err := json.Unmarshal(content, &environment); err != nil {
+		log.Warn().Err(err).Msgf("Failed to parse the environment to hide its secret values in the output")
+		return nil
+	}
+	var values []string
+	for _, v := range environment.Values {
+		if value, ok := v.Value.(string); ok && v.Type == "secret" {
+			values = append(values, value)
 		}
 	}
-	return strings.Join(masked, " ")
+	return values
 }
 
 func (f PostmanAction) Start(_ context.Context, state *PostmanState) (*action_kit_api.StartResult, error) {
 	log.Info().Msgf("Starting newman!")
 	cmd := exec.Command(state.Command[0], state.Command[1:]...)
 	cmdState := extcmd.NewCmdState(cmd)
+	cmdState.MaskValues(secretValues(state.Command)...)
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {

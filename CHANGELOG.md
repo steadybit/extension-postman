@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: the run log no longer shows the values of the variables set in the "Environment" parameter or of the Postman environment's secret variables when the collection run prints them, e.g. in a URL or, with "Verbose", in the request headers and bodies
+
 ## v2.0.49
 
 ### Dependency updates
