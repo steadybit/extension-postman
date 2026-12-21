@@ -98,8 +98,8 @@ github.com/jtolds/gls v4.20.0+incompatible/go.mod h1:QJZ7F/aHp+rZTRtaJ1ow/lLfFfV
 github.com/juju/gnuflag v0.0.0-20171113085948-2ce1bb71843d/go.mod h1:2PavIy+JPciBPrBUjwbNvtwB6RQlve+hkpll6QSNmOE=
 github.com/kelseyhightower/envconfig v1.4.0 h1:Im6hONhd3pLkfDFsbRgu68RDNkGF1r3dvMUtDTo2cv8=
 github.com/kelseyhightower/envconfig v1.4.0/go.mod h1:cccZRl6mQpaq41TPp5QxidR+Sa3axMbJDNb//FQX6Gg=
-github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
-github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
+github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
 github.com/madflojo/testcerts v1.5.1 h1:UiCNtmXvflCmQU2Ujv1FFHODzQiKE7GphMKmZkqIOl8=
 github.com/madflojo/testcerts v1.5.1/go.mod h1:MW8sh39gLnkKh4K0Nc55AyHEDl9l/FBLDUsQhpmkuo0=
 github.com/mattn/go-colorable v0.1.15 h1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=
@@ -156,8 +156,8 @@ github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1 h1:VeJgAWmno69lBU
 github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1/go.mod h1:AxFMuTwSVW72qo78nPzDB62BUu7+ffw/uFzgYUSqgis=
 github.com/steadybit/discovery-kit/go/discovery_kit_test v1.3.0 h1:AExq0oXhC9k90gv1ElsdJBrMb6m38xlYYtoMoyyciPE=
 github.com/steadybit/discovery-kit/go/discovery_kit_test v1.3.0/go.mod h1:TEH0reA0pxnIW9fT0d5ft9dfZjVYCiC/ToGecq10u2k=
-github.com/steadybit/extension-kit v1.13.5 h1:rdnfBBmPa91aMQtmwUVlhyUEijZXXK4wqXH0eRtsPI0=
-github.com/steadybit/extension-kit v1.13.5/go.mod h1:+vi44VsxQH25ld2OvKMn+Ime1qnBA/r2UJwNMH5a5q8=
+github.com/steadybit/extension-kit v1.13.6 h1:WUdX4kdfTuMcRwr69u2xcvrGWA8F+konIKiH1iNR9+U=
+github.com/steadybit/extension-kit v1.13.6/go.mod h1:5pDTlrx2Og4QItVAJzjF/KawPkH831/owq0S0kgYfqA=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
 github.com/stretchr/objx v0.5.3 h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=
 github.com/stretchr/objx v0.5.3/go.mod h1:rDQraq+vQZU7Fde9LOZLr8Tax6zZvy4kuNKF+QYS+U0=

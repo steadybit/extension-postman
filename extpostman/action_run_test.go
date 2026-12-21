@@ -145,11 +145,11 @@ func TestPrepareCollectionRunWithEmptyEnvironment(t *testing.T) {
 }
 
 func TestMaskedCommand(t *testing.T) {
-	command := []string{"newman", "run", "collection.json", "--env-var", "apiKey=secret", "--global-var", "token=a=b", "--env-var", "novalue", "--timeout", "1000"}
+	command := []string{"newman", "run", "collection.json", "--env-var", "apiKey=secret", "--global-var", "token=a=b", "--env-var", "novalue", "--env-var", "=no-name", "--timeout", "1000"}
 
 	got := secretArgs.Join(command)
 
-	assert.Equal(t, "newman run collection.json --env-var apiKey=*** --global-var token=*** --env-var novalue --timeout 1000", got)
+	assert.Equal(t, "newman run collection.json --env-var apiKey=*** --global-var token=*** --env-var novalue --env-var =*** --timeout 1000", got)
 	assert.Equal(t, "apiKey=secret", command[4], "the command itself is unchanged")
 }
 
