@@ -79,6 +79,8 @@ ENV PATH="/opt/newman/node_modules/.bin:${PATH}"
 ARG USERNAME=steadybit
 ARG USER_UID=10000
 
+# The CI passes the build date as APT_REFRESH, so rebuilding the same commit on a later day refreshes the OS packages.
+ARG APT_REFRESH
 RUN apk update && apk upgrade --no-cache && rm -rf /var/cache/apk/* && \
     adduser -u $USER_UID -D $USERNAME
 
