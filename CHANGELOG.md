@@ -4,6 +4,7 @@
 
 - fix: the run log no longer shows the values of the variables set in the "Environment" parameter or of the Postman environment's secret variables when the collection run prints them, e.g. in a URL or, with "Verbose", in the request headers and bodies
 - feat(chart): optional NetworkPolicy that only admits the Steadybit agent to the extension port (`networkPolicy.create` or `global.networkPolicy.create`, off by default)
+- chore(deps): update newman's node-forge to 1.5.0 (CVE-2026-159117, CVE-2026-161164)
 
 ## v2.0.49
 
