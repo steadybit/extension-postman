@@ -61,7 +61,7 @@ COPY <<EOF /opt/newman/package.json
   },
   "overrides": {
     "handlebars": "4.7.10",
-    "node-forge": "1.4.5",
+    "node-forge": "1.5.0",
     "postman-request": "2.88.1-postman.53",
     "qs": "6.17.2"
   }
