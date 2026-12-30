@@ -1,0 +1,72 @@
+project_name: steadybit-extension-postman
+version: 2
+before:
+  hooks:
+    - go mod download
+    - make licenses-report
+
+release:
+  prerelease: "false"
+  disable: '{{ envOrDefault "RELEASE_DISABLED" "false" }}'
+  # The release only carries the notes; the extension is distributed as container image.
+  skip_upload: true
+
+git:
+  ignore_tags:
+    - steadybit-extension-postman-*
+
+builds:
+  - binary: extension-postman
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      # -covermode implies -cover, so it has to come before the flag that switches coverage off.
+      - -covermode=atomic
+      - -cover={{ if index .Env "BUILD_WITH_COVERAGE"  }}{{ .Env.BUILD_WITH_COVERAGE }}{{ else }}false{{ end }}
+    ldflags:
+      - -s -w
+      - -X github.com/steadybit/extension-kit/extbuild.ExtensionName={{.ProjectName}}
+      - -X github.com/steadybit/extension-kit/extbuild.Version={{.Version}}
+      - -X github.com/steadybit/extension-kit/extbuild.Revision={{.Commit}}
+
+archives:
+  - formats: [binary]
+
+checksum:
+  disable: true
+snapshot:
+  version_template: "{{ incpatch .Version }}-{{ .CommitTimestamp }}-next"
+changelog:
+  # Only a release needs the notes.
+  disable: '{{ envOrDefault "RELEASE_DISABLED" "false" }}'
+  use: github-native
+
+dockers_v2:
+  - images:
+      - '{{ envOrDefault "IMAGE_REPOSITORY" "ghcr.io/steadybit/extension-postman" }}'
+    tags:
+      - '{{ envOrDefault "IMAGE_TAG" .Version }}'
+      - '{{ envOrDefault "IMAGE_TAG_ALIAS" "" }}'
+    platforms:
+      - '{{ if ne (envOrDefault "IMAGE_ARCH" "amd64") "amd64" }}{{ else }}linux/amd64{{ end }}'
+      - '{{ if ne (envOrDefault "IMAGE_ARCH" "arm64") "arm64" }}{{ else }}linux/arm64{{ end }}'
+    extra_files:
+      - licenses
+    labels:
+      org.opencontainers.image.created: "{{ .Date }}"
+      org.opencontainers.image.description: "A Steadybit extension to execute Postman collections via Postman Cloud Api"
+      org.opencontainers.image.licenses: "MIT"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.source: "https://github.com/steadybit/extension-postman"
+      org.opencontainers.image.title: "extension-postman"
+      org.opencontainers.image.url: "https://github.com/steadybit/extension-postman"
+      org.opencontainers.image.version: '{{ if .IsSnapshot }}{{ .Version }}{{ else }}{{ .Tag }}{{ end }}'
+    build_args:
+      VERSION: "{{ .Version }}"
+      REVISION: "{{ .FullCommit }}"
+      APT_REFRESH: '{{ envOrDefault "APT_REFRESH" "" }}'
