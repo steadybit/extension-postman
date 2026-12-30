@@ -1,10 +1,22 @@
 # Changelog
 
-## Unreleased
+## v2.0.50
 
 - fix: the run log no longer shows the values of the variables set in the "Environment" parameter or of the Postman environment's secret variables when the collection run prints them, e.g. in a URL or, with "Verbose", in the request headers and bodies
 - feat(chart): optional NetworkPolicy that only admits the Steadybit agent to the extension port (`networkPolicy.create` or `global.networkPolicy.create`, off by default)
 - chore(deps): update newman's node-forge to 1.5.0 (CVE-2026-159117, CVE-2026-161164)
+
+### Dependency updates
+
+- github.com/cenkalti/backoff/v5 v5.0.3 (removed)
+- github.com/klauspost/compress v1.20.5 → v1.21.0
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.18 → v1.4.19
+- github.com/steadybit/extension-kit v1.13.4 → v1.13.7
+- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 → v0.73.0
+- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 → v1.48.0
+- go.opentelemetry.io/proto/otlp v1.11.1 → v1.12.0
+- golang.org/x/sys v0.50.0 → v0.51.0
+- google.golang.org/genproto/* v0.0.0-20261202194610-22e8acf14972 → v0.0.0-20261208174415-ec42e8b014cb (2 modules)
 
 ## v2.0.49
 
