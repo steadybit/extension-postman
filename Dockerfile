@@ -1,43 +1,10 @@
 # syntax=docker/dockerfile:1
 
-##
-## Build
-##
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
-
-ARG TARGETOS
-ARG TARGETARCH
-ARG NAME
-ARG VERSION
-ARG REVISION
-ARG ADDITIONAL_BUILD_PARAMS
-ARG SKIP_LICENSES_REPORT=false
-ARG VERSION=unknown
-ARG REVISION=unknown
-
-WORKDIR /app
-
-RUN apk add build-base
-COPY go.mod ./
-COPY go.sum ./
-RUN go mod download
-
-COPY . .
-
-RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
-    -ldflags="\
-    -X 'github.com/steadybit/extension-kit/extbuild.ExtensionName=${NAME}' \
-    -X 'github.com/steadybit/extension-kit/extbuild.Version=${VERSION}' \
-    -X 'github.com/steadybit/extension-kit/extbuild.Revision=${REVISION}'" \
-    -o ./extension \
-    ${ADDITIONAL_BUILD_PARAMS}
-RUN make licenses-report
-
-##
-## Runtime
-##
+# Built by goreleaser (dockers_v2): the build context holds the binaries goreleaser compiled, one directory
+# per platform, and the files listed as extra_files. Nothing is compiled here. Use `make container` locally.
 FROM node:26-alpine
 
+ARG TARGETPLATFORM
 ARG VERSION=unknown
 ARG REVISION=unknown
 
@@ -88,8 +55,8 @@ USER $USER_UID
 
 WORKDIR /
 
-COPY --from=build /app/extension /extension
-COPY --from=build /app/licenses /licenses
+COPY $TARGETPLATFORM/extension-postman /extension
+COPY licenses /licenses
 
 EXPOSE 8086
 EXPOSE 8087
